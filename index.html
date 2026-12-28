@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101e39" />
+    <title>Beutsche Dahn</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTMiIGZpbGw9IiNlZjM5NDMiLz48ZyBmaWxsPSIjZmZmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMSAwKSI+PHBhdGggZD0iTTEwIDE1aDEzcTE0IDAgOSAxNSA5IDE5LTkgMTlIMTB6bTggN3Y3aDVxNS00IDAtN3ptMCAxM3Y3aDZxNS00IDAtN3pNMzYgMTVoMTBxMTcgMCAxMCAyNy0zIDctMTAgN0gzNnptOCA3djIwcTYgMCA2LTEwdC02LTEwIi8+PC9nPjwvc3ZnPg0K"
+    />
+  </head>
+  <body>
+    <canvas id="world" aria-label="Bahnsteig in Dortmund"></canvas>
+    <div id="grade"></div>
+    <div id="loading">
+      <span class="logo">BD</span>
+      <div>Bitte einsteigen …</div>
+    </div>
+    <main id="menu" hidden>
+      <div class="menuBox">
+        <h1 aria-label="Beutsche Dahn">
+          <span>Beutsche</span
+          ><span
+            >Dahn<i class="speed"><b></b><b></b><b></b></i
+          ></span>
+        </h1>
+        <nav>
+          <button id="play" class="primary" data-act="play">
+            <i data-icon="train"></i>Reise starten<i data-icon="right"></i>
+          </button>
+          <button data-act="collection"><i data-icon="book"></i>Sammlung<span id="count"></span></button>
+          <button data-act="stats"><i data-icon="stats"></i>Statistik<i data-icon="chev"></i></button>
+        </nav>
+      </div>
+      <div class="locale"><i data-icon="pin"></i>Dortmund Hbf<span></span><i data-icon="clock"></i>15:42</div>
+    </main>
+    <section id="hud" hidden>
+      <div id="terminal-ui" hidden>
+        <div id="minimap">
+          <b id="where"></b><canvas id="plan" width="424" height="252" aria-label="Bahnhofsplan"></canvas>
+        </div>
+        <div id="objectives"></div>
+        <aside id="group" aria-live="polite" hidden>
+          <strong>Reisegruppe Köln <small>1 min sparen</small></strong>
+          <p></p>
+          <div>
+            <button data-answer="0"><kbd>Q</kbd><span></span></button>
+            <button data-answer="1"><kbd>R</kbd><span></span></button>
+          </div>
+          <i></i>
+        </aside>
+        <button id="waypoint" hidden></button>
+      </div>
+      <div id="ride" hidden></div>
+      <div class="ticket">
+        <div class="railrow">
+          <b class="service">RE 1</b><strong id="destination">Köln Hbf</strong><span id="track"></span>
+        </div>
+        <div class="details">
+          <i data-icon="clock"></i><b id="depart"></b><span id="delay"></span><span id="clock"></span>
+        </div>
+        <div class="progress"><div id="distance"></div></div>
+      </div>
+      <div id="services" hidden></div>
+      <div id="onboard" hidden>
+        <button class="btn" data-act="seat"><i data-icon="bench"></i>Hinsetzen</button>
+        <button class="btn" data-act="wifi"><i data-icon="phone"></i>Anschlüsse</button>
+      </div>
+      <div id="phone" hidden>
+        <div><i data-icon="phone"></i><strong></strong><small>jetzt</small></div>
+        <p></p>
+      </div>
+      <div id="player"></div>
+      <div id="markers">
+        <button class="marker" id="sit" data-act="sit" aria-label="Zur Bank gehen" title="Hinsetzen">
+          <i data-icon="bench"></i>
+        </button>
+        <button class="marker" id="lift" data-act="lift" aria-label="Zum Aufzug gehen" title="Aufzug">
+          <i data-icon="lift"></i>
+        </button>
+        <button class="marker enter" id="board" data-act="board" title="Einsteigen" aria-label="Einsteigen">
+          <i data-icon="train"></i>
+        </button>
+      </div>
+      <div id="caption" hidden></div>
+      <div class="controls">
+        <div id="hint"></div>
+        <button id="action" class="primary" hidden></button>
+      </div>
+      <div id="guide">
+        <span><kbd>WASD</kbd> Gehen</span><span><kbd>Shift</kbd> Rennen</span><span><kbd>E</kbd> Aktion</span>
+      </div>
+      <div id="touch">
+        <button data-act="sit" aria-label="Hinsetzen"><i data-icon="bench"></i></button
+        ><button data-act="lift" aria-label="Aufzug"><i data-icon="lift"></i></button>
+      </div>
+    </section>
+    <div id="toolbar" hidden>
+      <button data-act="sound" title="Ton" aria-label="Ton"><i data-icon="volume"></i></button>
+      <button data-act="settings" title="Einstellungen" aria-label="Einstellungen">
+        <i data-icon="settings"></i>
+      </button>
+      <button data-act="screen" title="Vollbild" aria-label="Vollbild"><i data-icon="expand"></i></button>
+      <button data-act="capture" title="Foto ohne HUD (P)" aria-label="Foto ohne HUD" hidden>
+        <i data-icon="camera"></i>
+      </button>
+      <button data-act="pause" title="Pause (Esc)" aria-label="Pause" hidden>
+        <i data-icon="pause"></i>
+      </button>
+    </div>
+    <div id="fade"></div>
+    <dialog id="modal"></dialog>
+    <div id="notice" role="status" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

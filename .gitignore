@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.audio/
+.qa/
+.netlify/
+evidence/
+.env
+.env.*
+*.log
